@@ -23,6 +23,8 @@ spec:
       tag: 1.112.3
     masterKey:
       generate: true
+    monolith:
+      enabled: true
     environmentSecrets:
       - litellm-oauth-oidc-secret
       - litellm-gemini-api-key-secret
