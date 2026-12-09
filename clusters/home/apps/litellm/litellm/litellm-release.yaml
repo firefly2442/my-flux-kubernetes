@@ -82,3 +82,10 @@ spec:
             api_key: "none"
             timeout: 600 # long prompts can take minutes to prefill
             drop_params: true
+        - model_name: qwen4-35b-a3b
+          litellm_params:
+            model: openai/qwen4-35b-a3b
+            api_base: https://qwen4-35b-a3b.homelab.rivetcode.com/v1
+            api_key: "none"
+            timeout: 600 # long prompts can take minutes to prefill
+            drop_params: true
