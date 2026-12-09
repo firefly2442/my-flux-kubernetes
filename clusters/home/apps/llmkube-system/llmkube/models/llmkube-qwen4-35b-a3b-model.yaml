@@ -1,0 +1,23 @@
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  # name must be all lowercase
+  name: qwen4-35b-a3b
+  namespace: llmkube-system
+spec:
+  # https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+  source: hf://unsloth/Qwen4-35B-A3B-GGUF
+  files:
+    - UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+    - UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf
+  format: gguf
+  sourceSecretRef:
+    name: llmkube-hf-read-token-secret
+  quantization: Q4_K_XL
+  hardware:
+    accelerator: rocm
+    gpu:
+      enabled: true
+      count: 1
+      vendor: amd
+      runtime: rocm

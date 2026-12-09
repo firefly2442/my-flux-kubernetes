@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: llmkube-qwen4-35b-a3b-cert
+  namespace: llmkube-system
+spec:
+  secretName: llmkube-qwen4-35b-a3b-certificate-secret
+  dnsNames:
+    - "qwen4-35b-a3b.homelab.rivetcode.com"
+  issuerRef:
+    name: cloudflare-clusterissuer
+    kind: ClusterIssuer
