@@ -7,13 +7,13 @@ spec:
   interval: 5m
   chart:
     spec:
-      chart: ./helm/litellm-helm
+      chart: ./litellm/deploy/helm/litellm
       sourceRef:
         kind: GitRepository
         name: litellm
         namespace: flux-system
       interval: 5m
-  # https://github.com/BerriAI/litellm/blob/main/helm/litellm/values.yaml
+  # https://github.com/BerriAI/litellm/blob/main/litellm/deploy/helm/litellm/values.yaml
   values:
     image:
       # Use "ghcr.io/berriai/litellm-database" for optimized image with database
