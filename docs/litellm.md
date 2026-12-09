@@ -7,6 +7,11 @@ OpenAI, VertexAI, Cohere, Anthropic, Sagemaker, HuggingFace, VLLM, NVIDIA NIM]
 There is [no telemetry](https://docs.litellm.ai/docs/observability/telemetry) enabled
 by default.
 
+## SSO
+
+Make sure under "Grant Types" that `Authorization Code` is checked within the
+application in Authentik.  This allows Single Sign-On (SSO).
+
 ## Models
 
 LiteLLM is configured with the following model providers:
