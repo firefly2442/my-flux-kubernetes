@@ -21,6 +21,8 @@ spec:
       repository: harbor.homelab.rivetcode.com/ghcr-proxy/berriai/litellm
       pullPolicy: IfNotPresent
       tag: 1.112.3
+    masterKey:
+      generate: true
     environmentSecrets:
       - litellm-oauth-oidc-secret
       - litellm-gemini-api-key-secret
