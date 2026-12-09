@@ -36,16 +36,16 @@ spec:
       PROXY_ADMIN_ID: "akadmin"
       # force to only use config.yaml file for model setup
       STORE_MODEL_IN_DB: "false"
-    db:
-      deployStandalone: false
-      # kubectl get clusters -n litellm
-      useExisting: true
-      endpoint: litellm-postgres-rw.litellm.svc.cluster.local
-      database: litellm
-      secret:
-        name: litellm-postgres-app
-        usernameKey: username
-        passwordKey: password
+    database:
+      writer:
+        host: litellm-postgres-rw.litellm.svc.cluster.local
+        port: 5432
+        dbname: litellm
+        passwordSecret:
+          name: litellm-postgres-app
+          usernameKey: username
+          passwordKey: password
+
     proxy_config:
       general_settings:
         disable_env_auth: true # we login via SSO
