@@ -19,8 +19,9 @@ spec:
     - $(LLMKUBE_MODEL_PATH)
     - -ngl
     - "99"
-    - --load-mode
-    - "none"
+    - --no-mmap
+    - -c
+    - "120000"
     - --flash-attn
     - "on"
     - --metrics
