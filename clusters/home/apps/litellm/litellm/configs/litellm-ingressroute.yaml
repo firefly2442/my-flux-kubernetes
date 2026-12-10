@@ -22,7 +22,7 @@ spec:
   - match: Host(`litellm.homelab.rivetcode.com`)
     kind: Rule
     services:
-    - name: litellm
+    - name: litellm-litellm
       port: 4000
   tls:
     secretName: litellm-certificate-secret
