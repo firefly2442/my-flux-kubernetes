@@ -24,8 +24,5 @@ spec:
     services:
     - name: opencode-docker-vscode-customized
       port: 4096
-    middlewares:
-      - name: authentik-service-middleware
-        namespace: authentik
   tls:
     secretName: opencode-certificate-secret
