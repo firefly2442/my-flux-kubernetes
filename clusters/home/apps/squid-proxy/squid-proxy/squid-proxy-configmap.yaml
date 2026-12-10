@@ -14,6 +14,7 @@ data:
     http_access deny !CONNECT
 
     # Define the allowed domain whitelist (adjust patterns as needed)
+    acl allowed_domains dstdomain .homelab.rivetcode.com
     acl allowed_domains dstdomain pypi.org
     acl allowed_domains dstdomain .pythonhosted.org
     acl allowed_domains dstdomain github.com
