@@ -22,24 +22,10 @@ spec:
       pullPolicy: IfNotPresent
       tag: 1.112.3
     masterKey:
+      secretName: ""
       generate: true
     monolith:
       enabled: true
-    environmentSecrets:
-      - litellm-oauth-oidc-secret
-      - litellm-gemini-api-key-secret
-      - litellm-cerebras-api-key-secret
-    envVars:
-      # https://docs.litellm.ai/docs/proxy/admin_ui_sso
-      GENERIC_AUTHORIZATION_ENDPOINT: "https://authentik.homelab.rivetcode.com/application/o/authorize/"
-      GENERIC_TOKEN_ENDPOINT: "https://authentik.homelab.rivetcode.com/application/o/token/"
-      GENERIC_USERINFO_ENDPOINT: "https://authentik.homelab.rivetcode.com/application/o/userinfo/"
-      AUTO_REDIRECT_UI_LOGIN_TO_SSO: "true"
-      PROXY_BASE_URL: "https://litellm.homelab.rivetcode.com"
-      # https://docs.litellm.ai/docs/proxy/admin_ui_sso#set-proxy-admin
-      PROXY_ADMIN_ID: "akadmin"
-      # force to only use config.yaml file for model setup
-      STORE_MODEL_IN_DB: "false"
     database:
       writer:
         host: litellm-postgres-rw.litellm.svc.cluster.local
@@ -49,47 +35,66 @@ spec:
           name: litellm-postgres-app
           usernameKey: username
           passwordKey: password
-
-    proxy_config:
-      general_settings:
-        disable_env_auth: true # we login via SSO
-        master_key: os.environ/PROXY_MASTER_KEY
-      model_list:
-        # At least one model must exist for the proxy to start
-        - model_name: gemini-2.5-flash-lite
-          litellm_params:
-            model: gemini/gemini-2.5-flash-lite
-            api_key: os.environ/GEMINI_API_KEY
-        - model_name: gemma-4-31b-it
-          litellm_params:
-            model: gemini/gemma-4-31b-it
-            api_key: os.environ/GEMINI_API_KEY
-        - model_name: gemma-4-26b-a4b-it
-          litellm_params:
-            model: gemini/gemma-4-26b-a4b-it
-            api_key: os.environ/GEMINI_API_KEY
-        - model_name: gpt-oss-120b
-          litellm_params:
-            model: cerebras/gpt-oss-120b
-            api_key: os.environ/CEREBRAS_API_KEY
-        - model_name: qwen3.8-27b-uncensored
-          litellm_params:
-            model: openai/qwen3.8-27b-uncensored
-            api_base: https://qwen3-8-27b-uncensored.homelab.rivetcode.com/v1
-            api_key: "none" # Gufo ignores it, LiteLLM wants a value
-            timeout: 600 # long prompts can take minutes to prefill
-            drop_params: true # don't forward fields Gufo rejects
-        - model_name: gemma-4-26b
-          litellm_params:
-            model: openai/gemma-4-26b
-            api_base: https://gemma-4.homelab.rivetcode.com/v1
-            api_key: "none"
-            timeout: 600 # long prompts can take minutes to prefill
-            drop_params: true
-        - model_name: qwen4-35b-a3b
-          litellm_params:
-            model: openai/qwen4-35b-a3b
-            api_base: https://qwen4-35b-a3b.homelab.rivetcode.com/v1
-            api_key: "none"
-            timeout: 600 # long prompts can take minutes to prefill
-            drop_params: true
+    gateway: # in monolith mode, this configures the single pod
+      envSecrets:
+        - litellm-oauth-oidc-secret
+        - litellm-gemini-api-key-secret
+        - litellm-cerebras-api-key-secret
+      extraEnv:
+        - name: GENERIC_AUTHORIZATION_ENDPOINT
+          value: "https://authentik.homelab.rivetcode.com/application/o/authorize/"
+        - name: GENERIC_TOKEN_ENDPOINT
+          value: "https://authentik.homelab.rivetcode.com/application/o/token/"
+        - name: GENERIC_USERINFO_ENDPOINT
+          value: "https://authentik.homelab.rivetcode.com/application/o/userinfo/"
+        - name: AUTO_REDIRECT_UI_LOGIN_TO_SSO
+          value: "true"
+        - name: PROXY_BASE_URL
+          value: "https://litellm.homelab.rivetcode.com"
+        - name: PROXY_ADMIN_ID
+          value: "akadmin"
+        - name: STORE_MODEL_IN_DB
+          value: "false"
+      config:
+        proxy_config:
+          general_settings:
+            disable_env_auth: true # we login via SSO
+          model_list:
+            # At least one model must exist for the proxy to start
+            - model_name: gemini-2.5-flash-lite
+              litellm_params:
+                model: gemini/gemini-2.5-flash-lite
+                api_key: os.environ/GEMINI_API_KEY
+            - model_name: gemma-4-31b-it
+              litellm_params:
+                model: gemini/gemma-4-31b-it
+                api_key: os.environ/GEMINI_API_KEY
+            - model_name: gemma-4-26b-a4b-it
+              litellm_params:
+                model: gemini/gemma-4-26b-a4b-it
+                api_key: os.environ/GEMINI_API_KEY
+            - model_name: gpt-oss-120b
+              litellm_params:
+                model: cerebras/gpt-oss-120b
+                api_key: os.environ/CEREBRAS_API_KEY
+            - model_name: qwen3.8-27b-uncensored
+              litellm_params:
+                model: openai/qwen3.8-27b-uncensored
+                api_base: https://qwen3-8-27b-uncensored.homelab.rivetcode.com/v1
+                api_key: "none" # Gufo ignores it, LiteLLM wants a value
+                timeout: 600 # long prompts can take minutes to prefill
+                drop_params: true # don't forward fields Gufo rejects
+            - model_name: gemma-4-26b
+              litellm_params:
+                model: openai/gemma-4-26b
+                api_base: https://gemma-4.homelab.rivetcode.com/v1
+                api_key: "none"
+                timeout: 600 # long prompts can take minutes to prefill
+                drop_params: true
+            - model_name: qwen4-35b-a3b
+              litellm_params:
+                model: openai/qwen4-35b-a3b
+                api_base: https://qwen4-35b-a3b.homelab.rivetcode.com/v1
+                api_key: "none"
+                timeout: 600 # long prompts can take minutes to prefill
+                drop_params: true
