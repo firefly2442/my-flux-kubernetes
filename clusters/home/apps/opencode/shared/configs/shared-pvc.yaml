@@ -5,7 +5,7 @@ metadata:
   namespace: opencode
 spec:
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   storageClass: "longhorn-ha-2"
   resources:
     requests:
