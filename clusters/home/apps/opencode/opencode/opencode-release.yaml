@@ -15,16 +15,9 @@ spec:
   # https://github.com/firefly2442/docker-vscode-customized/blob/master/chart/values.yaml
   values:
     command:
-      - "opencode"
-      - "serve"
-      - "--hostname"
-      - "0.0.0.0"
-      - "--port"
-      - "4096"
-      - "--cors"
-      - "https://opencode.homelab.rivetcode.com"
-      - "--cors"
-      - "https://authentik.homelab.rivetcode.com"
+      - "sh"
+      - "-c"
+      - "cd /config/projects && exec opencode serve --hostname 0.0.0.0 --port 4096"
     image:
       repository: harbor.homelab.rivetcode.com/ghcr-proxy/firefly2442/docker-vscode-customized
     env:
