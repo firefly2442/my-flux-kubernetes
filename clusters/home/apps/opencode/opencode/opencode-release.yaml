@@ -38,6 +38,8 @@ spec:
         value: "localhost,127.0.0.1,.cluster.local"
       - name: OPENCODE_PASSWORD
         value: "opencode"
+      - name: NO_PROXY
+        value: "localhost,127.0.0.1,0.0.0.0,.svc,.cluster.local,.homelab.rivetcode.com"
     volumeMounts:
       - name: shared-opencode-config
         mountPath: /etc/opencode
