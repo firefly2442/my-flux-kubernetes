@@ -20,6 +20,15 @@ spec:
     server:
       metrics:
         enabled: true
+      # workaround: disabling appArmor fixes a permission issue in Authentik
+      containerSecurityContext:
+        appArmorProfile:
+          type: Unconfined
+    worker:
+      # workaround: disabling appArmor fixes a permission issue in Authentik
+      containerSecurityContext:
+        appArmorProfile:
+          type: Unconfined
     authentik:
       secret_key: "secret"
       # This sends anonymous usage-data, stack traces on errors and
