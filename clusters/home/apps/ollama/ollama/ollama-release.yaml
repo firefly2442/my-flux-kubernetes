@@ -21,10 +21,8 @@ spec:
     resources:
       requests:
         memory: "8Gi"
-      # explicitly set no limits
-      # limits:
-      #   memory: null
-      #   cpu: null
+      limits:
+        memory: "16Gi"
     service:
       main:
         targetSelector: main
