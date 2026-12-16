@@ -59,11 +59,9 @@ spec:
             # One node: a second instance only doubles disk writes, no failover
             instances: 1
             storage:
-              enabled: true
               size: 2Gi
               storageClass: "longhorn-ha-2"
             walStorage:
-              enabled: true
               size: 1Gi
               storageClass: "longhorn-ha-2"
     workload:
