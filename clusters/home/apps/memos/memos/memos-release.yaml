@@ -16,8 +16,7 @@ spec:
   # https://github.com/usememos/helm/blob/main/charts/memos/values.yaml
   values:
     image:
-      repo: harbor.homelab.rivetcode.com/ghcr-proxy
-      imageName: usememos/memos
+      repository: harbor.homelab.rivetcode.com/ghcr-proxy/usememos/memos
       # https://github.com/usememos/memos/releases
       # https://github.com/usememos/memos/pkgs/container/memos
       # renovate: datasource=docker depName=ghcr.io/usememos/memos
