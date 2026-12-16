@@ -53,6 +53,8 @@ spec:
             storageClass: "longhorn-ha-2"
       postgresql:
         enabled: true
+    cnpg:
+      main:
         cluster:
           storage:
             enabled: true
