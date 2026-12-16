@@ -17,6 +17,12 @@ spec:
       interval: 5m
   # https://github.com/jupyterhub/zero-to-jupyterhub-k8s/blob/HEAD/jupyterhub/values.yaml
   values:
+    # don't pre-pull images, grab them at runtime
+    prePuller:
+      hook:
+        enabled: false
+      continuous:
+        enabled: false
     singleuser:
       image:
         name: "harbor.homelab.rivetcode.com/ghcr-proxy/firefly2442/jupyterlab-r-docker-stack-custom"
