@@ -51,11 +51,8 @@ spec:
           data:
             size: 1Gi
             storageClass: "longhorn-ha-2"
-    cnpg:
-      main:
+      postgresql:
         enabled: true
-        user: "paperless-ng"
-        database: "paperless-ng"
         cluster:
           storage:
             enabled: true
