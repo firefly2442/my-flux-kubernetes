@@ -13,13 +13,15 @@ spec:
         name: memos
         namespace: flux-system
       interval: 5m
-  # https://github.com/usememos/helm/blob/main/values.yaml
+  # https://github.com/usememos/helm/blob/main/charts/memos/values.yaml
   values:
     image:
       repo: harbor.homelab.rivetcode.com/ghcr-proxy
       imageName: usememos/memos
       # https://github.com/usememos/memos/releases
-      tag: "0.28.0"
+      # https://github.com/usememos/memos/pkgs/container/memos
+      # renovate: datasource=docker depName=ghcr.io/usememos/memos
+      tag: "26.11.3"
     persistence:
       # If enabled is False, emptyDir will be used, data may be lost after Pod rebuild, it is recommended to use persistent volume
       enabled: true
