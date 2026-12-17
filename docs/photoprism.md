@@ -2,6 +2,12 @@
 
 Photoprism is a photo management application.
 
+## SSO Using Authentik
+
+Under Authentik, make sure under Providers that the "Signing Key" is
+set to the "authentik Self-signed Certificate".  Otherwise, you
+may get a looping issue and an inability to login via OIDC.
+
 ## Login
 
 Login is handled through Authentik and OpenID Connect.
