@@ -22,7 +22,7 @@ spec:
     - --load-mode
     - "none"
     - -c
-    - "120000"
+    - "300000"
     - --flash-attn
     - "on"
     - --metrics
