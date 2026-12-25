@@ -1,0 +1,24 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: librechat
+  namespace: librechat
+spec:
+  interval: 5m
+  chart:
+    spec:
+      chart: librechat
+      version: 3.2.4
+      sourceRef:
+        kind: HelmRepository
+        name: librechat
+        namespace: flux-system
+      interval: 5m
+  # https://github.com/LibreChat-AI/LibreChat/blob/main/helm/librechat/values.yaml
+  values:
+    ingress:
+      enabled: false
+    global:
+      librechat:
+        # https://www.librechat.ai/docs/toolkit/credentials-generator
+        existingSecretName: "librechat-credentials-secret"

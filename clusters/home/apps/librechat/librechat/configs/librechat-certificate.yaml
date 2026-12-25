@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: librechat-cert
+  namespace: librechat
+spec:
+  secretName: librechat-certificate-secret
+  dnsNames:
+    - "librechat.homelab.rivetcode.com"
+  issuerRef:
+    name: cloudflare-clusterissuer
+    kind: ClusterIssuer
