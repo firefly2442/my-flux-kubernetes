@@ -19,6 +19,8 @@ spec:
     extraEnvVars:
       - name: ENABLE_PERSISTENT_CONFIG
         value: "false"
+      - name: AIOHTTP_CLIENT_TIMEOUT_MODEL_LIST
+        value: "3" # seconds
     pipelines:
       enabled: false
     ollama:
