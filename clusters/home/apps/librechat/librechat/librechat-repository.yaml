@@ -6,4 +6,4 @@ metadata:
 spec:
   interval: 5m
   type: oci
-  url: oci://ghcr.io/librechat-ai/librechat-chart/librechat
+  url: oci://ghcr.io/librechat-ai/librechat-chart
