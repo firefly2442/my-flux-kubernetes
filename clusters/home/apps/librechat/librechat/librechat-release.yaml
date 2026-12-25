@@ -22,3 +22,65 @@ spec:
       librechat:
         # https://www.librechat.ai/docs/toolkit/credentials-generator
         existingSecretName: "librechat-credentials-secret"
+    # https://www.librechat.ai/docs/configuration/librechat_yaml/example
+    librechat:
+      configYamlContent: |
+        version: 1.3.19
+
+        cache: true
+
+        interface:
+          # MCP Servers UI configuration
+          mcpServers:
+            placeholder: 'MCP Servers'
+            toolsRefreshInterval: 300000
+            statusRefreshInterval: 30000
+
+          temporaryChatRetention: 168
+          generalChatRetention: 2160
+          retentionMode: "all"
+            configureObo: false # Permission to configure MCP On-Behalf-Of token exchange
+
+          # Privacy policy settings
+          privacyPolicy:
+            externalUrl: 'https://librechat.ai/privacy-policy'
+            openNewTab: true
+
+          # Terms of service
+          termsOfService:
+            externalUrl: 'https://librechat.ai/tos'
+            openNewTab: true
+
+          # Show the thumbs up/thumbs down feedback buttons on responses (default: true)
+          feedback: false
+
+        endpoints:
+          custom:
+            - name: 'gemma-4'
+              baseURL: 'https://gemma-4.homelab.rivetcode.com/v1'
+              models:
+                fetch: true
+              titleConvo: true
+              titleModel: 'gemma-4'
+              modelDisplayLabel: 'gemma-4'
+            - name: 'qwen3-8-27b'
+              baseURL: 'https://qwen3-8-27b.homelab.rivetcode.com/v1'
+              models:
+                fetch: true
+              titleConvo: true
+              titleModel: 'qwen3-8-27b'
+              modelDisplayLabel: 'qwen3-8-27b'
+            - name: 'qwen3-8-27b-uncensored'
+              baseURL: 'https://qwen3-8-27b-uncensored.homelab.rivetcode.com/v1'
+              models:
+                fetch: true
+              titleConvo: true
+              titleModel: 'qwen3-8-27b-uncensored'
+              modelDisplayLabel: 'qwen3-8-27b-uncensored'
+            - name: 'qwen4-35b-a3b'
+              baseURL: 'https://qwen4-35b-a3b.homelab.rivetcode.com/v1'
+              models:
+                fetch: true
+              titleConvo: true
+              titleModel: 'qwen4-35b-a3b'
+              modelDisplayLabel: 'qwen4-35b-a3b'
