@@ -16,6 +16,9 @@ spec:
       interval: 5m
   # https://github.com/open-webui/helm-charts/blob/main/charts/open-webui/values.yaml
   values:
+    extraEnvVars:
+      - name: ENABLE_PERSISTENT_CONFIG
+        value: "false"
     pipelines:
       enabled: false
     ollama:
