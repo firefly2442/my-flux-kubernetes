@@ -39,8 +39,14 @@ spec:
         enabled: true
         storageClass: "longhorn-ha-2"
         size: 500Mi
-    # https://www.librechat.ai/docs/configuration/librechat_yaml/example
     librechat:
+      # Volume used to store image Files uploaded to the Web UI
+      imageVolume:
+        enabled: true
+        size: 1G
+        accessModes: ReadWriteOnce
+        storageClassName: "longhorn-ha-2"
+      # https://www.librechat.ai/docs/configuration/librechat_yaml/example
       configYamlContent: |
         version: 1.3.19
 
