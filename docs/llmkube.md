@@ -151,6 +151,22 @@ curl https://clef.homelab.rivetcode.com/v1/systemone \
 
 See more details [in this blog post](https://huggingface.co/blog/ggml-org/decision-models-in-llamacpp).
 
+Qwen 4
+
+```shell
+curl https://qwen4-35b-a3b.homelab.rivetcode.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen4-35b-a3b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Hello"
+      }
+    ]
+  }'
+```
+
 ## Image Generation
 
 Image generation via Qwen Image 2.1 works well.  There is a custom version of Comfy-UI and model
