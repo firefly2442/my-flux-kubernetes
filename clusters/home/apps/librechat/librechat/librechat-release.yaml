@@ -24,6 +24,8 @@ spec:
         existingSecretName: "librechat-credentials-secret"
     mongodb:
       enabled: true
+      auth:
+        enabled: false
       databases:
       - LibreChat
       persistence:
