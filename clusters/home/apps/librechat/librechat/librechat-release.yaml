@@ -31,6 +31,10 @@ spec:
         size: 2Gi
     meilisearch:
       enabled: true
+      auth:
+        # Separate from global.librechat.existingSecretName, even when that reference is cleared.
+        # Must contain MEILI_MASTER_KEY matching the value supplied to LibreChat.
+        existingMasterKeySecret: "librechat-credentials-secret"
       persistence:
         enabled: true
         storageClass: "longhorn-ha-2"
