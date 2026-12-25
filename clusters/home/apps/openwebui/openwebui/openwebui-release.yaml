@@ -16,6 +16,8 @@ spec:
       interval: 5m
   # https://github.com/open-webui/helm-charts/blob/main/charts/open-webui/values.yaml
   values:
+    pipelines:
+      enabled: false
     ollama:
       enabled: false
     image:
@@ -24,9 +26,9 @@ spec:
       - "http://ollama-api.ollama.svc.cluster.local:11434"
     openaiBaseApiUrls:
       - https://litellm.homelab.rivetcode.com/v1
-      - https://gemma-4.homelab.rivetcode.com # no auth required
-      - https://qwen3-8-27b.homelab.rivetcode.com # no auth required
-      - https://qwen3-8-27b-uncensored.homelab.rivetcode.com # no auth required
-      - https://qwen4-35b-a3b.homelab.rivetcode.com # no auth required
+      - https://gemma-4.homelab.rivetcode.com/v1 # no auth required
+      - https://qwen3-8-27b.homelab.rivetcode.com/v1 # no auth required
+      - https://qwen3-8-27b-uncensored.homelab.rivetcode.com/v1 # no auth required
+      - https://qwen4-35b-a3b.homelab.rivetcode.com/v1 # no auth required
     openaiApiKeysExistingSecret: litellm-key-secret
     openaiApiKeysExistingSecretKey: OPENAI_API_KEY
