@@ -22,6 +22,19 @@ spec:
       librechat:
         # https://www.librechat.ai/docs/toolkit/credentials-generator
         existingSecretName: "librechat-credentials-secret"
+    mongodb:
+      enabled: true
+      databases:
+      - LibreChat
+      persistence:
+        storageClass: "longhorn-ha-2"
+        size: 2Gi
+    meilisearch:
+      enabled: true
+      persistence:
+        enabled: true
+        storageClass: "longhorn-ha-2"
+        size: 500Mi
     # https://www.librechat.ai/docs/configuration/librechat_yaml/example
     librechat:
       configYamlContent: |
