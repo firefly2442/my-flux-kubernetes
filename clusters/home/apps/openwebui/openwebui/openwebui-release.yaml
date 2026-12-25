@@ -24,5 +24,9 @@ spec:
       - "http://ollama-api.ollama.svc.cluster.local:11434"
     openaiBaseApiUrls:
       - https://litellm.homelab.rivetcode.com/v1
+      - https://gemma-4.homelab.rivetcode.com # no auth required
+      - https://qwen3-8-27b.homelab.rivetcode.com # no auth required
+      - https://qwen3-8-27b-uncensored.homelab.rivetcode.com # no auth required
+      - https://qwen4-35b-a3b.homelab.rivetcode.com # no auth required
     openaiApiKeysExistingSecret: litellm-key-secret
     openaiApiKeysExistingSecretKey: OPENAI_API_KEY
