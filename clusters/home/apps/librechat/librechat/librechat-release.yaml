@@ -42,6 +42,10 @@ spec:
         storageClass: "longhorn-ha-2"
         size: 500Mi
     librechat:
+      configEnv:
+        # https://www.librechat.ai/docs/configuration/authentication
+        ALLOW_REGISTRATION: "true"
+        ALLOW_EMAIL_LOGIN: "true"
       # Volume used to store image Files uploaded to the Web UI
       imageVolume:
         enabled: true
