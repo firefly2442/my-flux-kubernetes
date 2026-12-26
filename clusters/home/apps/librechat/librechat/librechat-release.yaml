@@ -83,6 +83,7 @@ spec:
             - name: 'gemma-4'
               baseURL: 'https://gemma-4.homelab.rivetcode.com/v1'
               models:
+                default: ['gemma-4']
                 fetch: true
               titleConvo: true
               titleModel: 'gemma-4'
@@ -90,6 +91,7 @@ spec:
             - name: 'qwen3-8-27b'
               baseURL: 'https://qwen3-8-27b.homelab.rivetcode.com/v1'
               models:
+                default: ['qwen3-8-27b']
                 fetch: true
               titleConvo: true
               titleModel: 'qwen3-8-27b'
@@ -97,6 +99,7 @@ spec:
             - name: 'qwen3-8-27b-uncensored'
               baseURL: 'https://qwen3-8-27b-uncensored.homelab.rivetcode.com/v1'
               models:
+                default: ['qwen3-8-27b-uncensored']
                 fetch: true
               titleConvo: true
               titleModel: 'qwen3-8-27b-uncensored'
@@ -104,6 +107,7 @@ spec:
             - name: 'qwen4-35b-a3b'
               baseURL: 'https://qwen4-35b-a3b.homelab.rivetcode.com/v1'
               models:
+                default: ['qwen4-35b-a3b']
                 fetch: true
               titleConvo: true
               titleModel: 'qwen4-35b-a3b'
