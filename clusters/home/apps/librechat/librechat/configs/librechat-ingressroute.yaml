@@ -8,7 +8,7 @@ metadata:
     gethomepage.dev/href: "https://librechat.homelab.rivetcode.com"
     gethomepage.dev/enabled: "true"
     gethomepage.dev/description: Librechat
-    gethomepage.dev/group: Development
+    gethomepage.dev/group: AI
     gethomepage.dev/icon: mdi-application
     gethomepage.dev/app: librechat # optional, may be needed if app.kubernetes.io/name != ingress metadata.name
     gethomepage.dev/name: Librechat
