@@ -22,7 +22,7 @@ spec:
   - match: Host(`librechat.homelab.rivetcode.com`)
     kind: Rule
     services:
-    - name: librechat
+    - name: librechat-librechat
       port: 3080
     middlewares:
       - name: authentik-service-middleware
