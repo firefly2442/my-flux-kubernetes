@@ -105,15 +105,15 @@ spec:
               titleConvo: true
               titleModel: 'qwen3-8-27b'
               modelDisplayLabel: 'qwen3-8-27b'
-            - name: 'qwen3-8-27b-uncensored'
+            - name: 'qwen3.8-27b-uncensored'
               apiKey: 'none'
               baseURL: 'https://qwen3-8-27b-uncensored.homelab.rivetcode.com/v1'
               models:
-                default: ['qwen3-8-27b-uncensored']
+                default: ['qwen3.8-27b-uncensored']
                 fetch: false
               titleConvo: true
-              titleModel: 'qwen3-8-27b-uncensored'
-              modelDisplayLabel: 'qwen3-8-27b-uncensored'
+              titleModel: 'qwen3.8-27b-uncensored'
+              modelDisplayLabel: 'qwen3.8-27b-uncensored'
             - name: 'qwen4-35b-a3b'
               apiKey: 'none'
               baseURL: 'https://qwen4-35b-a3b.homelab.rivetcode.com/v1'
