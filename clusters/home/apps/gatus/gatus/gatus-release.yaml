@@ -515,7 +515,7 @@ spec:
           conditions:
             - "[STATUS] == 200"
         - name: librechat-internal
-          url: http://librechat.librechat.svc.cluster.local:3080/health
+          url: http://librechat-librechat.librechat.svc.cluster.local:3080/health
           interval: 60s
           conditions:
             - "[STATUS] == 200"
