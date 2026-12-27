@@ -58,6 +58,16 @@ data:
           "models": {
             "qwen4-35b-a3b": { "name": "qwen4-35b-a3b" }
           }
+        },
+        "qwen4-35b-a3b-uncensored": {
+          "npm": "@ai-sdk/openai-compatible",
+          "name": "qwen4-35b-a3b-uncensored",
+          "options": {
+            "baseURL": "http://qwen4-35b-a3b-uncensored-strix.llmkube-system.svc.cluster.local:8080/v1"
+          },
+          "models": {
+            "qwen4-35b-a3b-uncensored": { "name": "qwen4-35b-a3b-uncensored" }
+          }
         }
       },
       "model": "qwen4-35b-a3b/qwen4-35b-a3b"

@@ -499,6 +499,26 @@ spec:
           interval: 60s
           conditions:
             - "[STATUS] == 200"
+        - name: qwen4-35b-a3b-external
+          url: https://qwen4-35b-a3b.homelab.rivetcode.com/health
+          interval: 60s
+          conditions:
+            - "[STATUS] == 200"
+        - name: qwen4-35b-a3b-internal
+          url: http://qwen4-35b-a3b-strix.llmkube-system.svc.cluster.local:8080/health
+          interval: 60s
+          conditions:
+            - "[STATUS] == 200"
+        - name: qwen4-35b-a3b-uncensored-external
+          url: https://qwen4-35b-a3b-uncensored.homelab.rivetcode.com/health
+          interval: 60s
+          conditions:
+            - "[STATUS] == 200"
+        - name: qwen4-35b-a3b-uncensored-internal
+          url: http://qwen4-35b-a3b-uncensored-strix.llmkube-system.svc.cluster.local:8080/health
+          interval: 60s
+          conditions:
+            - "[STATUS] == 200"
         - name: gogs-external
           url: https://gogs.homelab.rivetcode.com/healthcheck
           interval: 60s

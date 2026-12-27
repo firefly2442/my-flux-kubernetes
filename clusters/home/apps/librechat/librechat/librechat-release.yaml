@@ -123,3 +123,12 @@ spec:
               titleConvo: true
               titleModel: 'qwen4-35b-a3b'
               modelDisplayLabel: 'qwen4-35b-a3b'
+            - name: 'qwen4-35b-a3b-uncensored'
+              apiKey: 'none'
+              baseURL: 'https://qwen4-35b-a3b-uncensored.homelab.rivetcode.com/v1'
+              models:
+                default: ['qwen4-35b-a3b-uncensored']
+                fetch: false
+              titleConvo: true
+              titleModel: 'qwen4-35b-a3b-uncensored'
+              modelDisplayLabel: 'qwen4-35b-a3b-uncensored'

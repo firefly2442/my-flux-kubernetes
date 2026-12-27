@@ -1,0 +1,23 @@
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  # name must be all lowercase
+  name: qwen4-35b-a3b-uncensored
+  namespace: llmkube-system
+spec:
+  # https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/
+  source: hf://AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF
+  files:
+    - Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+    - Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00002-of-00002.gguf
+  format: gguf
+  sourceSecretRef:
+    name: llmkube-hf-read-token-secret
+  quantization: Q4_K_M
+  hardware:
+    accelerator: rocm
+    gpu:
+      enabled: true
+      count: 1
+      vendor: amd
+      runtime: rocm
