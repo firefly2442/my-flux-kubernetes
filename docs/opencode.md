@@ -84,6 +84,16 @@ Most egress traffic is blocked out of the pod.  Ingress traffic through the Trae
 ingress controller is the only way in.  Pod security standards are enforced.
 The only way to get data in and out is via `kubectl cp`.
 
+## Stats
+
+Use the following to see details around model usage, token consumption, and more.
+
+```shell
+opencode stats
+opencode stats --models
+opencode stats --tools
+```
+
 ## Links
 
 * [https://opencode.ai/docs/web/](https://opencode.ai/docs/web/)
